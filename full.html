@@ -384,6 +384,41 @@ html.locked, html.locked body{overflow:hidden}
 .grab .sv-x{position:absolute; top:8px; inset-inline-end:14px; width:34px; height:34px; color:var(--ink-2); background:var(--card-2); box-shadow:none}
 .bsheet-body{overflow-y:auto; overscroll-behavior:contain; padding:4px clamp(22px, 6vw, 44px) calc(env(safe-area-inset-bottom, 0px) + 36px); display:flex; flex-direction:column; gap:20px}
 
+/* ---------- Torah index ---------- */
+.tsearch{position:relative; display:block}
+.tsearch input{width:100%; height:48px; border-radius:15px; border:0; background:var(--card-2); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line);
+  padding-inline:44px 14px; font-family:var(--f-ui); font-size:.95rem; outline:none; -webkit-appearance:none; appearance:none; transition:box-shadow .2s var(--ease)}
+.tsearch input:focus{box-shadow:inset 0 0 0 1.5px var(--wine), 0 0 0 4px var(--wine-c)}
+.tsearch .s{position:absolute; top:14px; inset-inline-start:15px; width:20px; height:20px; color:var(--ink-3); pointer-events:none}
+.tindex{display:flex; flex-direction:column; gap:18px}
+.tg-h{margin:0 6px 8px; font-family:var(--f-he); font-weight:700; font-size:1rem; color:var(--gold)}
+.trows{display:flex; flex-direction:column; border-radius:20px; background:var(--card-2); overflow:hidden}
+.trow{display:flex; align-items:center; gap:14px; width:100%; padding:14px 16px; border:0; background:none; text-align:start; text-decoration:none; color:inherit; transition:background .2s var(--ease)}
+.trow + .trow{border-top:1px solid var(--line)}
+.trow:hover,.trow:active{background:var(--line)}
+.tdate{flex:none; width:58px; height:66px; border-radius:14px; background:var(--card); display:flex; flex-direction:column; overflow:hidden; text-align:center;
+  box-shadow:0 1px 2px rgba(60,20,30,.08), 0 8px 16px -10px rgba(60,20,30,.35)}
+.tdate .m{background:linear-gradient(180deg, #b23a5d, #7a1734); color:#fff; font-family:var(--f-he); font-size:.7rem; font-weight:700; padding:3px 0 2px}
+:root[data-lang="en"] .tdate .m{font-family:var(--f-ui); font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; padding-top:4px}
+.tdate .d{flex:1; display:grid; place-items:center; font-family:var(--f-he); font-weight:700; font-size:1.3rem; line-height:1; color:var(--ink)}
+:root[data-lang="en"] .tdate .d{font-family:var(--f-ui); font-size:1.4rem}
+.tdate .y{font-family:var(--f-he); font-size:.68rem; color:var(--ink-2); padding-bottom:5px}
+:root[data-lang="en"] .tdate .y{font-family:var(--f-ui)}
+.tdate.gap-date .m{background:var(--gold-c)} .tdate.gap-date .d{color:var(--gold)}
+.trow .txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+.trow .t{font-family:var(--f-he); font-weight:700; font-size:1.15rem; line-height:1.3}
+:root[data-lang="en"] .trow .t{font-family:var(--f-ui); font-size:1.04rem}
+.trow .ds{font-family:var(--f-ui); font-size:.86rem; color:var(--ink-2); line-height:1.45}
+.tbs{display:flex; flex-wrap:wrap; gap:5px; margin-top:4px}
+.tb{display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 9px; border-radius:999px; background:var(--gold-c); color:var(--on-gold-c); font-family:var(--f-ui); font-size:.7rem; font-weight:700}
+.tb.rec{background:var(--wine-c); color:var(--on-wine-c)}
+.tb .g{width:12px; height:12px}
+.trow .kind{flex:none; width:18px; height:18px; color:var(--ink-3)}
+.tnone{margin:0; text-align:center; font-family:var(--f-ui); color:var(--ink-2)}
+.tlegend{margin:0; display:flex; flex-wrap:wrap; justify-content:center; gap:6px 18px; font-family:var(--f-ui); font-size:.8rem; color:var(--ink-3)}
+.tlegend > span{display:inline-flex; align-items:center; gap:5px}
+.tlegend .s{width:14px; height:14px}
+
 /* ---------- temporary lock ---------- */
 .lk{display:none}
 html.is-locked .status{display:none}
@@ -510,10 +545,10 @@ html.is-locked .switch button[data-lockable] > .lk{display:block; opacity:.7}
       <div class="ch-t"><h2><span data-l="he">אודות המרכז</span><span data-l="en">About the Merkaz</span></h2><p><span data-l="he">ברוכים הבאים</span><span data-l="en">Welcome</span></p></div>
     </div>
     <div class="prose">
-      <p data-l="he">מרכז להוצאות ספרי חסידות לבית רוזין נוסד על ידי הרה"ח רבי שואל אלכסנדר <span style="white-space:nowrap">(ר' סענדר)</span> <span style="white-space:nowrap">ביסטריצקי ע"ה</span>, בן הרה"ח רבי מרדכי ז"ל, כדי להוציא לאור את דברי קודשם של רבותינו לבית רוזין ולהגישם לרבים: במקורם, בדיוק ובהידור.</p>
-      <p data-l="he">המרכז אוסף ומשמר אמרי קודש, שיחות והקלטות, מעתיקם אות באות כפי שנאמרו, ומוסיף לצדם תרגום ללשון הקודש ולאנגלית, עם הערות ומראי מקומות, כדי שיהיו פתוחים לפני כל מבקש.</p>
-      <p data-l="en">The Merkaz was founded by Reb Shaul Alexander (Reb Sender) Bistritzky, a”h, son of Reb Mordechai, z”l, to bring out the heilige words of the Rebbes of the House of Ruzhin and share them with everyone: in the original, exactly as they were said, and with hiddur.</p>
-      <p data-l="en">The Merkaz gathers and keeps Torahs, sichos and recordings, writes them down letter for letter as they were said, and sets beside them a translation into Loshon Kodesh and English, with notes and mareh mekomos, so they are open to anyone who wants to learn them.</p>
+      <p data-l="he">מרכז להוצאות ספרי חסידות לבית רוזין נוסד על ידי הרה"ח רבי שואל אלכסנדר <span style="white-space:nowrap">(ר' סענדר)</span> <span style="white-space:nowrap">ביסטריצקי ע"ה</span>, בן הרה"ח רבי מרדכי ז"ל, כדי להוציא לאור ספרי חסידות מתורת רבותינו נשיאי בית רוזין.</p>
+      <p data-l="he">המרכז מאתר כתבי יד ומקורות נוספים, עורך אותם בדייקנות ומוציאם לאור בספרים מהודרים. לצד זה מוגשים כאן אמרי קודש והקלטות במקורם, בתרגום ללשון הקודש ולאנגלית.</p>
+      <p data-l="en">The Merkaz was founded by Reb Shaul Alexander (Reb Sender) Bistritzky, a”h, son of Reb Mordechai, z”l, to publish seforim of the Ruzhiner Rebbes.</p>
+      <p data-l="en">The Merkaz seeks out manuscripts and other sources, edits them with care, and brings them out as finished seforim. Alongside that, Torahs and recordings are shared here in the original, with translations into Loshon Kodesh and English.</p>
     </div>
   </article>
 
@@ -527,18 +562,18 @@ html.is-locked .switch button[data-lockable] > .lk{display:block; opacity:.7}
   <div class="mission">
     <div class="mcard c1">
       <span class="mnum"><span data-l="he">א</span><span data-l="en">1</span></span>
-      <h4><span data-l="he">הוצאה לאור</span><span data-l="en">Publishing</span></h4>
-      <p><span data-l="he">ספרי חסידות ואמרי קודש של רבותינו לבית רוזין, בהוצאה מוקפדת ומוגהת.</span><span data-l="en">Seforim and Torahs of the Rebbes of the House of Ruzhin, carefully edited and checked.</span></p>
+      <h4><span data-l="he">איסוף</span><span data-l="en">Gathering</span></h4>
+      <p><span data-l="he">איתור כתבי יד ומקורות נוספים מתורת רבותינו לבית רוזין.</span><span data-l="en">Seeking out manuscripts and other sources of the Ruzhiner Rebbes’ Torah.</span></p>
     </div>
     <div class="mcard c2">
       <span class="mnum"><span data-l="he">ב</span><span data-l="en">2</span></span>
-      <h4><span data-l="he">שימור</span><span data-l="en">Preserving</span></h4>
-      <p><span data-l="he">הקלטות ותמונות נאספות ונשמרות, והדברים מועתקים אות באות.</span><span data-l="en">Recordings and photos gathered and kept safe, and every word written down letter for letter.</span></p>
+      <h4><span data-l="he">עריכה</span><span data-l="en">Editing</span></h4>
+      <p><span data-l="he">העתקה מדויקת והגהה, עם הערות ומראי מקומות.</span><span data-l="en">Careful transcription and proofing, with notes and mareh mekomos.</span></p>
     </div>
     <div class="mcard c3">
       <span class="mnum"><span data-l="he">ג</span><span data-l="en">3</span></span>
-      <h4><span data-l="he">הנגשה</span><span data-l="en">Sharing</span></h4>
-      <p><span data-l="he">כל דבר במקורו, ולצדו תרגום ללשון הקודש ולאנגלית.</span><span data-l="en">Everything in its original, with a translation into Loshon Kodesh and English.</span></p>
+      <h4><span data-l="he">הוצאה לאור</span><span data-l="en">Publishing</span></h4>
+      <p><span data-l="he">ספרים מהודרים, מוכנים ללימוד, לכל מבקש.</span><span data-l="en">Finished seforim, beautifully printed and ready to learn from.</span></p>
     </div>
   </div>
 
@@ -551,10 +586,14 @@ html.is-locked .switch button[data-lockable] > .lk{display:block; opacity:.7}
     </div>
     <hr class="divider">
     <div class="prose">
+      <p data-l="he">ר' סענדר נולד בהמבורג לאביו הרה"ח רבי מרדכי ז"ל, דור חמישי במשפחה של חסידי רוזין: מימי הרה"ק מרוזין זי"ע, ואחריו בלעאווא, בסדיגורא ובבאיאן.</p>
+      <p data-l="he">אביו היה מקורב לכ"ק האדמו"ר מבאיאן-לייפציג זי"ע, שהיה מתאכסן בביתם בהמבורג, ולכ"ק האדמו"ר מבאיאן-לעמבערג זי"ע, שאת ספרו "נחלת יעקב" הוציא ר' סענדר לאור לימים.</p>
+      <p data-l="he">כשהגיעה המשפחה לניו יורק, החל ר' סענדר לנסוע אל מרן אדמו"ר הקוה"ט מבאיאן זי"ע, ונקשר אליו בקשר מיוחד ונפלא.</p>
+      <p data-l="en">Reb Sender was born in Hamburg to his father, Reb Mordechai, z”l, the fifth generation in a family of Ruzhiner chassidim: from the days of the heilige Ruzhiner, zy”a, and after him in Leova, Sadigura and Boyan.</p>
+      <p data-l="en">His father was close to the Boyan-Leipzig Rebbe, zy”a, who used to stay in their home in Hamburg, and to the Boyan-Lemberg Rebbe, zy”a, whose sefer <i>Nachalas Yaakov</i> Reb Sender later printed.</p>
+      <p data-l="en">When the family came to New York, Reb Sender began going to the Boyaner Rebbe, zy”a, and had an extraordinary kesher with him.</p>
       <p data-l="he">בי"ט כסלו תשי"ד, כשאמר מרן אדמו"ר הקוה"ט מבאיאן זי"ע דברי תורה בעת עריכת השולחן, הטמין ר' סענדר מכשיר הקלטה, ובזכותו נשתמר קולו בקודש: ההקלטה היחידה מטיש של הרבי. מתוכה הועתקו הדברים אות באות, והם מוגשים כאן במקורם ובתרגום.</p>
       <p data-l="en">On Yud-Tes Kislev 5714, when the Boyaner Rebbe, zy”a, said Torah at his tish, Reb Sender had hidden a recorder, and so the Rebbe’s holy voice was kept: the only recording of his tish. It was written down from that recording letter for letter, and you can read it and hear it here.</p>
-      <!-- gap: add Reb Sender's life story here -->
-      <p><span class="gap" data-l="he">תולדות חייו של ר' סענדר ע"ה – להשלמה</span><span class="gap" data-l="en">Reb Sender’s life story — to fill in</span></p>
     </div>
   </article>
 
@@ -598,7 +637,7 @@ html.is-locked .switch button[data-lockable] > .lk{display:block; opacity:.7}
   <article class="card">
     <div class="ch">
       <span class="ic rose"><svg class="g" aria-hidden="true"><use href="#i-doc"/></svg></span>
-      <div class="ch-t"><h2><span data-l="he">מאמרים</span><span data-l="en">Articles</span></h2><p><span data-l="he">לקריאה</span><span data-l="en">To read</span></p></div>
+      <div class="ch-t"><h2><span data-l="he">מאמרים</span><span data-l="en">Articles</span></h2><p><span data-l="he">סיפורים וחדשות מעבודת המרכז ופרסומיו</span><span data-l="en">Stories and news about the Merkaz’s work and publications</span></p></div>
     </div>
     <!-- To add an article: copy an .arow button and a <template> below, and point data-article at the new template id. -->
     <div class="alist">
@@ -617,35 +656,57 @@ html.is-locked .switch button[data-lockable] > .lk{display:block; opacity:.7}
   </article>
 </section>
 
-<!-- ================= 4 · TORAHS ================= -->
+<!-- ================= 4 · TORAHS: an index ================= -->
 <section class="view" id="view-torahs" role="tabpanel" aria-labelledby="tab-torahs" hidden>
   <article class="card">
     <div class="ch">
       <span class="ic sage"><svg class="g" aria-hidden="true"><use href="#i-book"/></svg></span>
-      <div class="ch-t"><h2><span data-l="he">אמרי קודש</span><span data-l="en">Torahs of the Rebbe</span></h2><p lang="he">ממרן אדמו"ר הקוה"ט מבאיאן זי"ע</p></div>
+      <div class="ch-t"><h2><span data-l="he">אמרי קודש</span><span data-l="en">Torahs</span></h2><p><span data-l="he">מפתח לתורות רבותינו לבית רוזין</span><span data-l="en">An index of the Torahs of the Rebbes of the House of Ruzhin</span></p></div>
     </div>
-    <p class="prose" style="margin:0; font-size:1.05rem; color:var(--ink-2)"><span data-l="he">במקור באידיש, בתרגום ללשון הקודש ולאנגלית, ועם ההקלטה המקורית.</span><span data-l="en">In the original Yiddish, translated into Loshon Kodesh and English, with the original recording.</span></p>
-  </article>
 
-  <!-- To add a Torah page: copy the whole .tcard block and change the photo, link, date and lines. -->
-  <article class="tcard">
-    <img src="3.jpg" alt="" loading="lazy">
-    <div class="tc-top"><span class="live lg"><i></i><span data-l="he">הקלטה מקורית</span><span data-l="en">Original recording</span></span></div>
-    <p class="tc-over" lang="he">אמרי קודש · ממרן אדמו"ר הקוה"ט מבאיאן זי"ע</p>
-    <h3 class="tc-date"><span data-l="he">י"ט כסלו תשי"ד</span><span data-l="en">Yud-Tes Kislev 5714</span></h3>
-    <p class="tc-occ"><span data-l="he">בעת עריכת השולחן אחר ששרו "הזכירו לפניו"</span><span data-l="en">At the tish after the singing of “Hazkiru Lefanav”</span></p>
-    <p class="tc-meta"><span data-l="he">פרשת וישב · הילולא דהרה"ק המגיד ממעזריטש זי"ע</span><span data-l="en">Parshas Vayeishev · Hilula of the heilige Maggid of Mezritch, zy”a</span></p>
-    <div class="tc-row">
-      <div class="pills">
-        <a class="lg" href="index.html#yiddish" lang="he">אידיש</a>
-        <a class="lg" href="index.html#hebrew" lang="he">לשון הקודש</a>
-        <a class="lg" href="index.html#english" lang="en">English</a>
-      </div>
-      <a class="play" href="index.html" aria-label='לקריאה ולהאזנה – י"ט כסלו תשי"ד'><svg class="g flip-rtl" aria-hidden="true"><use href="#i-play"/></svg></a>
+    <label class="tsearch">
+      <svg class="s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="tq" autocomplete="off" placeholder="חיפוש לפי תאריך, פרשה או נושא" data-ph-en="Search by date, parsha or topic" aria-label="חיפוש / Search">
+    </label>
+
+    <!-- HOW TO ADD A TORAH
+         • On its own page (like index.html): copy an <a class="trow" href="..."> row and change the link.
+         • Kept inside this page: copy a <button class="trow" data-article="..."> row, and copy the
+           <template id="torah-..."> block below (under "TORAH TEXTS"), giving both the same new id.
+         • A new Rebbe: copy a whole <section class="tgroup"> block and change its heading.
+         Words in data-q are searchable too (both languages). -->
+    <div class="tindex" id="tindex">
+      <section class="tgroup">
+        <h3 class="tg-h" lang="he">מרן אדמו"ר הקוה"ט מבאיאן זי"ע</h3>
+        <div class="trows">
+          <a class="trow" href="index.html" data-q="יט כסלו תשיד וישב מגיד ממעזריטש הזכירו לפניו yud tes kislev 5714 vayeishev maggid">
+            <span class="tdate" aria-hidden="true"><span class="m"><span data-l="he">כסלו</span><span data-l="en">Kislev</span></span><span class="d"><span data-l="he">י"ט</span><span data-l="en">19</span></span><span class="y"><span data-l="he">תשי"ד</span><span data-l="en">5714</span></span></span>
+            <span class="txt">
+              <span class="t"><span data-l="he">י"ט כסלו תשי"ד</span><span data-l="en">Yud-Tes Kislev 5714</span></span>
+              <span class="ds"><span data-l="he">בעת עריכת השולחן אחר ששרו "הזכירו לפניו" · פרשת וישב</span><span data-l="en">At the tish after “Hazkiru Lefanav” · Parshas Vayeishev</span></span>
+              <span class="tbs"><span class="tb">אידיש · לשון הקודש · English</span><span class="tb rec"><svg class="g" aria-hidden="true"><use href="#i-wave"/></svg><span data-l="he">הקלטה</span><span data-l="en">Recording</span></span></span>
+            </span>
+            <svg class="s kind flip-rtl" viewBox="0 0 24 24" aria-label="נפתח בדף נפרד / opens its own page"><path d="M8 6h10v10M18 6 6 18"/></svg>
+          </a>
+          <!-- example of a Torah kept inside this page (opens as a sheet); fill in or remove -->
+          <button type="button" class="trow" data-article="torah-example" data-q="">
+            <span class="tdate gap-date" aria-hidden="true"><span class="m">&nbsp;</span><span class="d">?</span><span class="y">&nbsp;</span></span>
+            <span class="txt">
+              <span class="t"><span class="gap" data-l="he">תורה נוספת – להשלמה</span><span class="gap" data-l="en">Another Torah — to fill in</span></span>
+              <span class="ds"><span data-l="he">דוגמה לתורה שנפתחת כאן, בתוך האתר</span><span data-l="en">An example of a Torah that opens right here on the site</span></span>
+            </span>
+            <svg class="s kind flip-rtl" viewBox="0 0 24 24" aria-label="נפתח כאן / opens here"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
     </div>
-  </article>
+    <p class="tnone" id="tnone" hidden><span data-l="he">לא נמצאו תורות לחיפוש הזה.</span><span data-l="en">No Torahs match that search.</span></p>
 
-  <p class="soon"><span data-l="he">בעזרת השי"ת יתווספו כאן אמרי קודש נוספים.</span><span data-l="en">With the Aibershter’s help, more Torahs will be added here.</span></p>
+    <p class="tlegend">
+      <span><svg class="s flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18"/></svg><span data-l="he">נפתח בדף נפרד</span><span data-l="en">Opens its own page</span></span>
+      <span><svg class="s flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span data-l="he">נפתח כאן</span><span data-l="en">Opens here</span></span>
+    </p>
+  </article>
 </section>
 
 </main>
@@ -684,6 +745,18 @@ html.is-locked .switch button[data-lockable] > .lk{display:block; opacity:.7}
       <svg class="g" aria-hidden="true"><use href="#i-wave"/></svg>
       <span data-l="he">לדף התורה וההקלטה</span><span data-l="en">To the Torah and the recording</span>
     </a>
+  </div>
+</template>
+
+<!-- ================= TORAH TEXTS (Torahs kept inside this page; opened from the index) ================= -->
+<template id="torah-example">
+  <div class="ch">
+    <span class="ic sage"><svg class="g" aria-hidden="true"><use href="#i-book"/></svg></span>
+    <div class="ch-t"><h2><span class="gap" data-l="he">כותרת התורה – להשלמה</span><span class="gap" data-l="en">Torah title — to fill in</span></h2><p lang="he">מרן אדמו"ר הקוה"ט מבאיאן זי"ע</p></div>
+  </div>
+  <div class="prose">
+    <!-- the Torah itself: one <p> per paragraph; Hebrew with data-l="he", English with data-l="en" -->
+    <p><span class="gap" data-l="he">טקסט התורה – להשלמה</span><span class="gap" data-l="en">The Torah's text — to fill in</span></p>
   </div>
 </template>
 
@@ -877,6 +950,26 @@ html.is-locked .switch button[data-lockable] > .lk{display:block; opacity:.7}
   $('pcStore').addEventListener('click', function(){ lastFocus = null; closePc(); go('store'); });
   $('pc').addEventListener('click', function(e){ if (e.target === $('pc')) closePc(); });
   $('pc').addEventListener('keydown', function(e){ if (e.key === 'Escape') closePc(); else trap($('pc'), e); });
+
+  /* ---------- Torah index search ---------- */
+  var tq = $('tq');
+  function setPh(){ tq.placeholder = lang() === 'en' ? tq.getAttribute('data-ph-en') : 'חיפוש לפי תאריך, פרשה או נושא'; }
+  function norm(t){ return (t || '').toLowerCase().replace(/["'״׳\-–·,.]/g, '').replace(/\s+/g, ' ').trim(); }
+  function filterT(){
+    var q = norm(tq.value), any = false;
+    document.querySelectorAll('#tindex .tgroup').forEach(function(g){
+      var shown = 0;
+      g.querySelectorAll('.trow').forEach(function(r){
+        var hit = !q || norm(r.textContent + ' ' + (r.getAttribute('data-q') || '')).indexOf(q) >= 0;
+        r.hidden = !hit; if (hit) shown++;
+      });
+      g.hidden = !shown; if (shown) any = true;
+    });
+    $('tnone').hidden = any;
+  }
+  tq.addEventListener('input', filterT);
+  setPh();
+  $('langBtn').addEventListener('click', function(){ setTimeout(setPh, 0); });
 
   /* ---------- article sheet ---------- */
   var bsheet = $('bsheet'), scrim = $('scrim'), sBody = $('sheetBody');
